@@ -1,94 +1,47 @@
 /* Styles for the landing page (index.html). Loaded after style.css. */
 
-/*
-    ===================================================================
-    landing.css: STYLES FOR THE HOME PAGE ONLY
-    ===================================================================
-
-    WHAT IS THIS FILE?
-    This is a CSS file. CSS (Cascading Style Sheets) controls how a page
-    LOOKS. Only index.html (the home page) uses this file. It loads AFTER
-    style.css, so where both files style the same thing, this file wins.
-    Basic CSS words (rule, selector, property, value, rem, px, vh, rgba,
-    flexbox) are explained at the top of style.css.
-
-    A quick reminder of how a rule is written:
-        .class-name {
-            property: value;
-        }
-    A selector starting with a dot (like .landing-title) styles every
-    element that has that class in the HTML.
-*/
-
 /* Landing Page Specific Overrides */
-/*
-    The box holding the title, quote and button.
-    It fills the LEFT half of the screen, full height, with its contents
-    stacked and centered vertically, so the picture can take the right side.
-*/
 .landing-container {
     text-align: left;
     width: 100%;
     max-width: 50%;
     /* Only take left half of screen */
     padding: 4rem 2rem 4rem 3rem;
-    /* Four values go clockwise from the top: top 4rem, right 2rem, bottom 4rem, left 3rem */
     margin-left: 0;
     margin-right: auto;
     /* Push container to the left */
-    /* ("auto" on the right margin takes up all leftover space, pushing the box left) */
     display: flex;
     flex-direction: column;
-    /* Flexbox, stacking the title, quote and button top to bottom */
     align-items: flex-start;
-    /* Line them up on the left edge */
     justify-content: center;
-    /* Center them vertically */
     height: 100vh;
-    /* The full height of the window */
     position: relative;
     z-index: 10;
-    /* Z-index 10 puts the text IN FRONT of the picture (which has z-index 0) */
 }
 
-/* The big "Preach My Gospel Flashcards" title */
 .landing-title {
     font-size: 3.5rem;
     font-weight: 800;
-    /* Extra bold */
     margin-bottom: 2rem;
     line-height: 1.1;
-    /* Tight spacing between the two lines of the title */
     max-width: 800px;
     text-shadow: 2px 2px 4px rgba(244, 230, 212, 0.8);
     /* Soft shadow for readability */
-    /* (A cream-colored shadow, 2px right and 2px down, blurred 4px, so the text stands out if it overlaps the picture) */
 }
 
-/* The scripture quote under the title */
 .landing-subtitle {
     font-size: 1.25rem;
     color: var(--text-secondary);
-    /* var(...) uses a color variable defined at the top of style.css */
     margin-bottom: 3rem;
     max-width: 450px;
-    /* Keep the lines short enough to read comfortably */
     font-weight: 600;
     background: rgba(244, 230, 212, 0.6);
     /* Semi-transparent bg for readability */
     box-shadow: 0 0 20px 20px rgba(244, 230, 212, 0.6);
     /* Soft blend */
-    /* (A wide, soft cream glow around the quote that blends its background into the page) */
     border-radius: 10px;
 }
 
-/*
-    The picture of Christ teaching on the right side.
-    position: fixed pins it to the browser window itself, so it stays put.
-    top: 50% plus translateY(-50%) is a common trick for centering something
-    vertically: move its top edge to the middle of the screen, then shift
-    it back up by half its own height.
-*/
 .side-image {
     position: fixed;
     right: 0;
@@ -96,26 +49,15 @@
     transform: translateY(-50%);
     height: 100vh;
     width: auto;
-    /* "auto" width keeps the picture's original shape (it isn't stretched) */
     max-width: 60vw;
-    /* Never wider than 60% of the window */
     object-fit: cover;
-    /* Fill the space, cropping the edges if needed, without squashing the image */
     z-index: 0;
     mask-image: linear-gradient(to right, transparent 0%, black 25%);
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%);
-    /*
-        A MASK controls which parts of an element are visible. This gradient
-        goes from transparent (hidden) at the left edge to black (fully
-        shown) a quarter of the way across, so the picture's left edge fades
-        softly into the background. The "-webkit-" line is the same rule
-        written for browsers that need the older name, like Safari.
-    */
     opacity: 0.95;
 }
 
 /* The "Matthew 28:19" line under the quote */
-/* Same size as the quote but normal weight (400), so it looks lighter than the bold quote */
 .landing-reference {
     font-size: 1.25rem;
     font-weight: 400;

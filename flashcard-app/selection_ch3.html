@@ -1,120 +1,33 @@
 <!DOCTYPE html>
-<!--
-    ===================================================================
-    selection_ch3.html: THE CHAPTER 3 LESSON PICKER
-    ===================================================================
-
-    WHAT IS THIS FILE?
-    This is an HTML file. HTML (HyperText Markup Language) describes the
-    CONTENT and STRUCTURE of a web page. Chapter 3 of Preach My Gospel is
-    much longer than the others (an introduction, a section on invitations,
-    and four lessons), so its cards are split into six smaller decks. This
-    page lets the visitor pick one. Its look comes from style.css and
-    selection_ch3.css.
-
-    KEY WORDS USED IN THESE COMMENTS:
-    - TAG: a label in angle brackets, like <p>. Most come in pairs: an
-      opening tag <p> and a closing tag </p>.
-    - ELEMENT: one complete piece of the page (opening tag, content, and
-      closing tag).
-    - ATTRIBUTE: extra information inside an opening tag, written as
-      name="value".
-    - COMMENT: a note like this one, ignored by the browser.
-
-    <!DOCTYPE html> on the first line tells the browser "this is a modern
-    HTML page".
--->
-
-<!-- <html> wraps the whole page. lang="en" says the page is in English. -->
 <html lang="en">
 
-<!--
-    ===================== THE <head> SECTION =====================
-    Information ABOUT the page that is not shown on it.
--->
 <head>
-    <!--
-        <meta> tags are browser settings.
-        - charset="UTF-8": the character set (how the file's bytes become
-          letters); UTF-8 supports every symbol, including the arrow.
-        - viewport: the visible area of the screen. This makes the page fit
-          phone screens without zooming out.
-    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!--
-        SECURITY: the Content Security Policy (CSP) lists where this page may
-        load things from. 'self' means "only this website"; fonts may also
-        come from Google Fonts. Everything else is blocked.
-    -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-    <!--
-        PRIVACY: other sites you link to are told only this site's main
-        address (the "referrer"), not the exact page.
-    -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <!-- <title>: the text on the browser tab. -->
     <title>Chapter 3 Selection - PMG Flashcards</title>
-    <!--
-        FONTS: <link> connects this page to another file. These lines load
-        the "Inter" and "Outfit" typefaces from Google Fonts.
-    -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;500;700&display=swap"
         rel="stylesheet">
-    <!--
-        STYLESHEETS: CSS files (Cascading Style Sheets) control how the page
-        LOOKS.
-        - style.css: styles shared by every page.
-        - selection_ch3.css: styles only for this page. It loads second so
-          its rules win where both files style the same thing.
-        "?v=11" is a version number that makes browsers fetch a fresh copy
-        when the file changes.
-    -->
     <link rel="stylesheet" href="style.css?v=11">
     <link rel="stylesheet" href="selection_ch3.css?v=1">
 </head>
 
-<!--
-    ===================== THE <body> SECTION =====================
-    Everything that is shown on the page.
--->
 <body>
-    <!--
-        BACKGROUND DECORATION: two blurry colored circles drifting behind the
-        content. <div> is a general-purpose box; style.css styles it.
-    -->
     <div class="background-globes">
         <div class="globe globe-1"></div>
         <div class="globe globe-2"></div>
     </div>
 
-    <!-- One box that holds and centers all of this page's content. -->
     <div class="selection-container">
-        <!--
-            <header> is the top part of a section. <h1> is the main heading,
-            and <br> starts a new line inside it. <span> marks a piece of
-            text; its "highlight" class is not styled by any CSS file.
-            <p> is a paragraph with a short instruction.
-        -->
         <header class="selection-header">
             <h1>Chapter 3 <br><span class="highlight">Lessons</span></h1>
             <p class="landing-subtitle">Select a specific lesson to study</p>
         </header>
 
-        <!--
-            THE LESSON GRID: six links, one per Chapter 3 deck.
-            <a> is a link; href is where it goes. Each one opens
-            flashcards.html with two pieces of extra information after the
-            "?", called a QUERY STRING (or URL parameters). They are
-            separated by "&":
-            - ch tells script.js which deck to load (for example "3less2"
-              loads the file flashcards_ch3less2.tsv).
-            - title is the heading shown on the study page, such as
-              "Chapter 3: Lesson 2".
-        -->
         <div class="chapter-grid">
             <a href="flashcards.html?ch=3intro&title=Chapter 3: Intro" class="chapter-box">Intro</a>
             <a href="flashcards.html?ch=3invit&title=Chapter 3: Invitation" class="chapter-box">Invitation</a>
@@ -124,7 +37,6 @@
             <a href="flashcards.html?ch=3less4&title=Chapter 3: Lesson 4" class="chapter-box">Lesson 4</a>
         </div>
 
-        <!-- A link back to the main chapter picker, styled as a button. -->
         <a href="selection.html" class="primary-btn">← Back to Chapters</a>
     </div>
 </body>

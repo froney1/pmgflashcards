@@ -1,154 +1,41 @@
 <!DOCTYPE html>
-<!--
-    ===================================================================
-    flashcards.html: THE STUDY PAGE (where the flashcards are shown)
-    ===================================================================
-
-    WHAT IS THIS FILE?
-    This is an HTML file. HTML (HyperText Markup Language) describes the
-    CONTENT and STRUCTURE of a web page. This page is the "skeleton" of the
-    flashcard: an empty card, a progress bar, and three buttons.
-
-    It is the same page for every chapter. The actual cards are filled in
-    by script.js (JavaScript, the language that makes pages interactive),
-    which reads "?ch=5" (or similar) from the web address, loads that
-    chapter's cards, and puts the text into the card. That is why some text
-    below only says "Loading..." or "...".
-
-    KEY WORDS USED IN THESE COMMENTS:
-    - TAG: a label in angle brackets, like <p>. Most come in pairs: an
-      opening tag <p> and a closing tag </p>.
-    - ELEMENT: one complete piece of the page (opening tag, content, and
-      closing tag).
-    - ATTRIBUTE: extra information inside an opening tag, written as
-      name="value".
-    - CLASS vs ID: both are attributes that name an element.
-      A class (class="card-face") can be shared by many elements and is
-      mostly used by CSS for styling. An id (id="flashcard") must be unique
-      on the page and is mostly used by JavaScript to find that exact
-      element.
-    - COMMENT: a note like this one, ignored by the browser.
-
-    <!DOCTYPE html> on the first line tells the browser "this is a modern
-    HTML page".
--->
-
-<!-- <html> wraps the whole page. lang="en" says the page is in English. -->
 <html lang="en">
 
-<!--
-    ===================== THE <head> SECTION =====================
-    Information ABOUT the page that is not shown on it.
--->
 <head>
-    <!--
-        <meta> tags are browser settings.
-        - charset="UTF-8": the character set (how the file's bytes become
-          letters). UTF-8 supports every symbol, including the arrow and the
-          long dashes found in some verses.
-        - viewport: the visible area of the screen. This makes the page fit
-          phone screens without zooming out.
-    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!--
-        SECURITY: the Content Security Policy (CSP) lists where this page may
-        load things from. 'self' means "only this website". For example,
-        script-src 'self' means only script.js from this site may run, and
-        connect-src 'self' means script.js may only download card files from
-        this site. Fonts may also come from Google Fonts.
-    -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-    <!--
-        PRIVACY: other sites you link to are told only this site's main
-        address (the "referrer"), not the exact page.
-    -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <!-- <title>: the text on the browser tab. -->
     <title>Scripture Flashcards</title>
-    <!--
-        FONTS: <link> connects this page to another file. These lines load
-        the "Inter" and "Outfit" typefaces from Google Fonts.
-    -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;500;700&display=swap"
         rel="stylesheet">
-    <!--
-        STYLESHEET: style.css (CSS, Cascading Style Sheets) controls how this
-        page LOOKS, including the 3D flip of the card. This page needs no
-        page-specific CSS file. "?v=11" is a version number that makes
-        browsers fetch a fresh copy when the file changes.
-    -->
     <link rel="stylesheet" href="style.css?v=11">
 </head>
 
-<!--
-    ===================== THE <body> SECTION =====================
-    Everything that is shown on the page.
--->
 <body>
-    <!--
-        BACKGROUND DECORATION: two blurry colored circles drifting behind the
-        content. <div> is a general-purpose box; style.css styles it.
-    -->
     <div class="background-globes">
         <div class="globe globe-1"></div>
         <div class="globe globe-2"></div>
     </div>
 
-    <!-- One box that holds the whole study area: header, card, and buttons. -->
     <div class="app-container">
-        <!-- ========== TOP: back button, title, and progress ========== -->
         <header>
-            <!--
-                A row holding the "Change Chapter" button. <a> is a link;
-                href="selection.html" goes back to the chapter picker.
-            -->
             <div class="header-top">
                 <a href="selection.html" class="primary-btn">← Change Chapter</a>
             </div>
-            <!--
-                <h1> is the main heading. The <span> inside starts empty:
-                script.js finds it by its "highlight" class and writes the
-                chapter name into it, such as "Chapter 5".
-            -->
             <h1>Preach My Gospel <span class="highlight"></span></h1>
-            <!--
-                PROGRESS: shows how far through the deck you are.
-                - progress-bar: a thin bar. script.js sets how much of it is
-                  filled in (for example 50% at the halfway card).
-                - progress-text: shows "card number / total", like "12 / 54".
-                  Until the cards finish loading it shows "1 /" followed by
-                  two dashes as a placeholder.
-            -->
             <div class="progress-container">
                 <div class="progress-bar" id="progress-bar"></div>
                 <span id="progress-text">1 / --</span>
             </div>
         </header>
 
-        <!-- ========== MIDDLE: the flashcard itself ========== -->
-        <!-- <main> marks the main content of the page. -->
         <main>
-            <!--
-                HOW THE FLIP WORKS: the card has two faces stacked on top of
-                each other, a front and a back. The back starts turned around
-                (rotated 180 degrees) so it is hidden. When you click,
-                script.js adds the class "is-flipped" to the card, and
-                style.css spins the whole card around so the back faces you.
-                - scene: the space the card sits in; it gives the 3D effect
-                  its depth.
-                - card (id="flashcard"): the part that actually spins.
-            -->
             <div class="scene">
                 <div class="card" id="flashcard">
-                    <!--
-                        FRONT FACE: shows the scripture reference, such as
-                        "Alma 32:21". <h2> is a second-level heading;
-                        script.js replaces "Loading..." with the reference.
-                    -->
                     <div class="card-face card-front">
                         <div class="card-content">
                             <span class="label">Reference</span>
@@ -156,10 +43,6 @@
                             <div class="hint">Click to Flip</div>
                         </div>
                     </div>
-                    <!--
-                        BACK FACE: shows the verse text. <p> is a paragraph;
-                        script.js replaces "..." with the verse.
-                    -->
                     <div class="card-face card-back">
                         <div class="card-content">
                             <span class="label">Verse</span>
@@ -170,29 +53,16 @@
             </div>
         </main>
 
-        <!-- ========== BOTTOM: the three buttons ========== -->
         <div class="controls">
-            <!--
-                PREVIOUS button. <button> is a clickable button. Instead of
-                text it shows a left-pointing arrow drawn with SVG.
-                SVG (Scalable Vector Graphics) is a way to draw shapes with
-                code, so they stay sharp at any size. <path> describes the
-                line to draw: the "d" attribute is a list of drawing moves.
-                aria-label="Previous Card" gives the button a name that
-                screen readers (tools that read pages aloud) can announce,
-                since the arrow has no words.
-            -->
             <button id="prev-btn" class="control-btn" aria-label="Previous Card">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 18l-6-6 6-6" />
                 </svg>
             </button>
-            <!-- FLIP button: turns the card over. "main-action" makes it the big gold button. -->
             <button id="flip-btn" class="control-btn main-action">
                 Flip Card
             </button>
-            <!-- NEXT button: same as Previous, with a right-pointing arrow. -->
             <button id="next-btn" class="control-btn" aria-label="Next Card">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -202,15 +72,6 @@
         </div>
     </div>
 
-    <!--
-        LOADING THE JAVASCRIPT: <script> loads script.js, the file that makes
-        this page work (loading cards, flipping, buttons, and remembering
-        your place). It is placed at the very END of the body on purpose:
-        the browser reads the page from top to bottom, so by the time it
-        gets here, every element above already exists and script.js can
-        find them. "?v=6" is a version number that makes browsers fetch a
-        fresh copy when the file changes.
-    -->
     <script src="script.js?v=6"></script>
 </body>
 

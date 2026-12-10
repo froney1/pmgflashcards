@@ -1,65 +1,8 @@
-/*
-    ===================================================================
-    style.css: THE SHARED STYLES (used by every page of the site)
-    ===================================================================
-
-    WHAT IS THIS FILE?
-    This is a CSS file. CSS (Cascading Style Sheets) controls how a web page
-    LOOKS: colors, fonts, sizes, spacing, layout, and animation. The HTML
-    files say WHAT is on the page; this file says how it should appear.
-    Every HTML page links to this file. Some pages also load their own extra
-    CSS file (landing.css, selection.css, selection_ch3.css) after this one.
-
-    HOW CSS IS WRITTEN (KEY WORDS):
-    - RULE: one block of styling. It looks like:
-          selector {
-              property: value;
-          }
-    - SELECTOR: the part before the { } that says WHICH elements to style.
-        h1             styles every <h1> heading
-        .card          (starts with a dot) styles elements with class="card"
-        #progress-text (starts with #) styles the one element with
-                       id="progress-text"
-        .card-back p   (two names with a space) styles <p> elements that
-                       are INSIDE an element with class="card-back"
-    - PROPERTY and VALUE: inside the { }, each line sets one property (what
-      to change, like color) to a value (what to change it to, like red),
-      and ends with a semicolon ;
-    - COMMENT: text between slash-star and star-slash, like this note. The
-      browser ignores it.
-    - "CASCADING" means that when several rules style the same thing, the
-      more specific rule, or the one that comes later, wins.
-
-    UNITS OF SIZE USED BELOW:
-    - px  (pixels): tiny dots on the screen; a fixed size.
-    - rem: a size relative to the browser's base text size (usually 16px),
-           so 2rem is about 32px. It grows if the visitor enlarges text.
-    - em:  like rem, but relative to the current element's own text size.
-    - %   (percent): a share of the containing element's size.
-    - vh / vw: a percentage of the browser window's height / width.
-           100vh is the full window height.
-
-    COLORS USED BELOW:
-    - #62191C is a HEX color: a color written as a # and six characters
-      giving the amounts of red, green and blue (00 = none, FF = full).
-    - rgba(255, 255, 255, 0.9) is red, green and blue from 0 to 255, plus
-      ALPHA (the last number), the opacity from 0 (invisible) to 1 (solid).
-*/
-
-/*
-    ===================== COLOR SETTINGS (CSS VARIABLES) =====================
-    :root means "the whole page". The lines starting with two dashes are
-    CSS VARIABLES (also called custom properties): named values you set
-    once and reuse everywhere by writing var(--name). Changing a color here
-    changes it across the entire site. That's why they're kept together
-    at the top.
-*/
 :root {
     /* Light Theme Palette */
     /* Preach My Gospel Theme (Reversed) */
     --bg-dark: #f4E6D4;
     /* Cream/Vanilla Background */
-    /* (The name says "dark" but the color is a light cream; the name is a leftover from an earlier dark design.) */
     --text-primary: #62191C;
     /* Dark Maroon Text */
     --text-secondary: #5D4037;
@@ -68,127 +11,65 @@
     --accent: #C5A065;
     /* Gold Accent */
     --accent-glow: rgba(197, 160, 101, 0.3);
-    /* A see-through version of the gold, used for soft glows */
 
     --primary-red: #8D6E63;
     /* Rose Red */
-    /* (Despite its name, this value is a soft brown. It's used in the Chapter 3 page's hover color.) */
 
     --card-bg: rgba(255, 255, 255, 0.9);
     /* White card */
     --card-border: rgba(0, 0, 0, 0.1);
-    /* A very faint black outline */
 
     --transition-speed: 0.6s;
-    /* How long the card flip takes: 0.6 seconds */
 }
 
-/*
-    ===================== RESET =====================
-    The * selector means "every element". Browsers add their own default
-    spacing to many elements, and each browser does it slightly differently.
-    Setting margin and padding to 0 removes those defaults so the site looks
-    the same everywhere.
-    - MARGIN is the space OUTSIDE an element's border (pushing others away).
-    - PADDING is the space INSIDE an element's border (around its content).
-    - box-sizing: border-box makes an element's width INCLUDE its padding
-      and border, which makes sizes much easier to predict.
-*/
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/*
-    ===================== THE PAGE BODY =====================
-    Styles for <body>, the whole visible page.
-*/
 body {
     font-family: 'Inter', sans-serif;
-    /* Use the Inter font; if it can't load, use any plain "sans-serif" font (no small feet on the letters) */
     background-color: var(--bg-dark);
-    /* The cream background color from the variables above */
     color: var(--text-primary);
-    /* Default text color: dark maroon */
     overflow: hidden;
     /* Prevent scrolling from globes */
-    /* (overflow: hidden cuts off anything that sticks out past the edges, so no scrollbars appear) */
     height: 100vh;
-    /* Exactly the height of the browser window */
     display: flex;
-    /*
-        FLEXBOX: "display: flex" turns an element into a flex container, a
-        layout tool that lines up its children in a row (or column) and
-        makes centering and spacing easy.
-        - justify-content controls position along the main direction
-          (here: left to right, so "center" centers horizontally).
-        - align-items controls the other direction (here: top to bottom,
-          and "flex-start" means "start at the top").
-    */
     justify-content: center;
     align-items: flex-start;
     padding-top: 1rem;
     position: relative;
-    /* "relative" lets the background globes position themselves using the body as their reference point */
 }
 
-/*
-    ===================== MOVING BACKGROUND CIRCLES =====================
-    The two blurry colored circles that drift behind every page.
-*/
 /* Background Animation */
 .background-globes {
     position: absolute;
-    /*
-        POSITION: "absolute" takes the element out of the normal flow of the
-        page and places it exactly using top / left / right / bottom.
-        Here it is stretched to cover the whole page (0 from the top and
-        left, 100% wide and tall).
-    */
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
     z-index: -1;
-    /*
-        Z-INDEX decides which elements sit in front when they overlap.
-        Higher numbers are in front. -1 puts the circles BEHIND everything.
-    */
     overflow: hidden;
-    /* Cut off the parts of the circles that drift past the edges */
 }
 
-/* Settings shared by both circles */
 .globe {
     position: absolute;
     border-radius: 50%;
-    /* Rounding the corners by 50% turns a square box into a circle */
     filter: blur(80px);
-    /* Heavily blur it so it looks like a soft glow, not a hard circle */
     opacity: 0.6;
-    /* 60% visible, so it stays subtle */
 }
 
-/* The first circle: big, rose colored, starts in the top-left corner */
 .globe-1 {
     width: 600px;
     height: 600px;
     background: radial-gradient(circle, rgba(159, 18, 57, 0.2), rgba(243, 244, 246, 0));
     /* Rose to Transparent */
-    /* (A radial gradient is a color that fades outward from the center in a circle) */
     top: -100px;
     left: -100px;
-    /* Negative numbers push it partly off the top-left edge */
     animation: moveGlobe1 20s infinite alternate ease-in-out;
-    /*
-        ANIMATION: plays the "moveGlobe1" movement (defined below) over
-        20 seconds, forever ("infinite"), going forward then backward
-        ("alternate"), starting and ending slowly ("ease-in-out").
-    */
 }
 
-/* The second circle: slightly smaller, amber colored, bottom-right corner */
 .globe-2 {
     width: 500px;
     height: 500px;
@@ -197,16 +78,8 @@ body {
     bottom: -50px;
     right: -50px;
     animation: moveGlobe2 25s infinite alternate ease-in-out;
-    /* 25 seconds, slightly slower than the first, so they never move in sync */
 }
 
-/*
-    KEYFRAMES describe the steps of an animation. 0% is the start and 100%
-    is the end; the browser smoothly fills in everything between.
-    TRANSFORM moves, rotates or resizes an element without affecting the
-    elements around it. translate(x, y) slides it right by x and down by y.
-*/
-/* Circle 1 slides 100px right and 150px down */
 @keyframes moveGlobe1 {
     0% {
         transform: translate(0, 0);
@@ -217,7 +90,6 @@ body {
     }
 }
 
-/* Circle 2 slides 150px left and 100px up (negative = left / up) */
 @keyframes moveGlobe2 {
     0% {
         transform: translate(0, 0);
@@ -228,77 +100,48 @@ body {
     }
 }
 
-/*
-    ===================== STUDY PAGE LAYOUT =====================
-    The box that holds everything on the flashcard page.
-*/
 /* App Container */
 .app-container {
     width: 100%;
     max-width: 800px;
-    /* Fill the screen width, but never grow wider than 800px */
     height: 75vh;
-    /* Three quarters of the window's height */
     display: flex;
     flex-direction: column;
-    /* Flexbox again, but stacking children top to bottom (header, card, buttons) */
     padding: 1rem;
     position: relative;
     z-index: 1;
-    /* Sit in front of the background circles */
 }
 
 /* Header */
-/* The top area of the study page: title and progress bar */
 header {
     text-align: center;
     margin-bottom: 1rem;
 }
 
-/* Every main heading (<h1>) on the site */
 h1 {
     font-family: 'Outfit', sans-serif;
     font-weight: 700;
-    /* Font weight is thickness: 400 is normal, 700 is bold */
     font-size: 2.5rem;
     letter-spacing: -0.05em;
-    /* Pull the letters slightly closer together */
     margin-bottom: 1rem;
 }
 
-/*
-    ===================== PROGRESS BAR =====================
-    The thin bar and "12 / 54" counter showing how far through the deck
-    you are.
-*/
-/* Stacks the bar and the counter on top of each other, centered */
 .progress-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
-    /* Gap: the space between the children */
 }
 
-/* The empty "track" of the progress bar */
 .progress-bar {
     width: 200px;
     height: 6px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 10px;
-    /* Rounded ends */
     overflow: hidden;
     position: relative;
 }
 
-/*
-    The filled-in (gold) part of the progress bar.
-    ::after is a PSEUDO-ELEMENT: an extra, invisible-in-the-HTML piece that
-    CSS adds inside an element. It needs content: '' to appear at all.
-    Its width comes from a variable named --progress that script.js updates
-    on every card (for example to 50% at the halfway point). If --progress
-    isn't set yet, it uses 0%.
-*/
 .progress-bar::after {
     content: '';
     position: absolute;
@@ -308,42 +151,24 @@ h1 {
     background: var(--accent);
     width: var(--progress, 0%);
     transition: width 0.3s ease;
-    /* TRANSITION: when the width changes, slide smoothly over 0.3 seconds and don't jump */
     box-shadow: 0 0 10px var(--accent-glow);
-    /* A soft gold glow around the bar */
 }
 
-/* The "12 / 54" counter text under the bar */
 #progress-text {
     font-size: 0.9rem;
     color: var(--text-secondary);
     font-family: 'Outfit', sans-serif;
 }
 
-/*
-    ===================== THE FLASHCARD =====================
-    How the 3D flip works:
-    1. .card holds two faces stacked in the same spot.
-    2. The back face starts rotated 180 degrees (facing away).
-    3. backface-visibility: hidden makes a face invisible while it is
-       turned away from you.
-    4. When clicked, script.js adds the "is-flipped" class to .card, which
-       rotates the whole card 180 degrees. Now the back faces you and the
-       front is hidden.
-*/
 /* Main Flashcard Scene */
 main {
     flex: 1;
-    /* Take up all the leftover height between the header and the buttons */
     display: flex;
     justify-content: center;
     align-items: center;
-    /* Center the card both ways */
     perspective: 1000px;
-    /* PERSPECTIVE gives 3D depth: how far away the viewer is. Without it, the flip would look flat. */
 }
 
-/* The space the card sits in */
 .scene {
     width: 100%;
     max-width: 600px;
@@ -351,33 +176,24 @@ main {
     position: relative;
 }
 
-/* The card itself: the part that spins */
 .card {
     width: 100%;
     height: 100%;
     position: relative;
     transform-style: preserve-3d;
-    /* Keep the two faces in 3D space so they turn together */
     transition: transform var(--transition-speed) cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    /* Animate the spin over 0.6 seconds. cubic-bezier(...) is a custom speed curve; these numbers make it overshoot slightly and settle, like a little bounce. */
     cursor: pointer;
-    /* Show the pointing-hand mouse cursor, a hint that it can be clicked */
 }
 
-/* The flipped state: added and removed by script.js */
 .card.is-flipped {
     transform: rotateY(180deg);
-    /* Spin half a turn around the up-and-down (Y) axis */
 }
 
-/* Shared look for both faces (front and back) */
 .card-face {
     position: absolute;
-    /* Both faces sit in exactly the same spot, on top of each other */
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    /* Hide a face when it is turned away */
     border-radius: 24px;
     padding: 3rem;
     display: flex;
@@ -387,100 +203,74 @@ main {
     text-align: center;
     background: var(--card-bg);
     backdrop-filter: blur(20px);
-    /* Blur whatever is behind the card, for a frosted-glass look */
     border: 1px solid var(--card-border);
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    /* A drop shadow under the card: 0 sideways, 25px down, 50px blur, pulled in 12px, half-transparent black */
 }
 
 
 
-/* The back face starts turned around so it is hidden until the flip */
 .card-back {
     transform: rotateY(180deg);
     background: rgba(243, 244, 246, 0.95);
     /* Light gray back */
 }
 
-/* Verse text on the back is left-aligned so long passages are easier to read */
 .card-back p {
     text-align: left;
 }
 
-/* The content area inside each face; scrolls if a verse is too long to fit */
 .card-content {
     width: 100%;
     max-height: 100%;
     overflow-y: auto;
-    /* overflow-y: auto adds an up-and-down scrollbar only when the text doesn't fit */
     padding-right: 0.5rem;
     /* Space for scrollbar */
 }
 
-/*
-    Custom Scrollbar for Card Content
-    These rules restyle the scrollbar inside the card so it is thin and
-    matches the colors. The "-webkit-" prefix means these work in
-    browsers built on the WebKit/Blink engines (Chrome, Edge, Safari);
-    other browsers simply show their normal scrollbar.
-*/
-/* The whole scrollbar: 6px wide */
+/* Custom Scrollbar for Card Content */
 .card-content::-webkit-scrollbar {
     width: 6px;
 }
 
-/* The TRACK is the groove the scrollbar slides in */
 .card-content::-webkit-scrollbar-track {
     background: rgba(0, 0, 0, 0.05);
     /* Darker track for light bg */
     border-radius: 4px;
 }
 
-/* The THUMB is the part you drag */
 .card-content::-webkit-scrollbar-thumb {
     background: rgba(84, 46, 40, 0.5);
     /* Maroon semi-transparent */
     border-radius: 4px;
 }
 
-/* :hover applies only while the mouse pointer is over the element. Here the thumb turns gold. */
 .card-content::-webkit-scrollbar-thumb:hover {
     background: rgba(196, 160, 102, 0.8);
 }
 
-/* The small gold "REFERENCE" / "VERSE" labels at the top of each face */
 .label {
     text-transform: uppercase;
-    /* Show the text in CAPITAL LETTERS */
     font-size: 0.75rem;
     letter-spacing: 0.15em;
-    /* Spread the letters apart */
     color: var(--accent);
     margin-bottom: 1rem;
     display: block;
-    /* "block" puts it on its own line (a <span> normally sits inside a line of text) */
     font-weight: 600;
 }
 
-/* Second-level headings: the scripture reference on the front of the card */
 h2 {
     font-family: 'Outfit', sans-serif;
     font-size: 1.75rem;
     line-height: 1.2;
-    /* Line height: the space between lines of text, 1.2 times the text size */
     margin-bottom: 2rem;
 }
 
-/* Every paragraph, including the verse text */
 p {
     font-size: 1rem;
     line-height: 1.6;
-    /* Extra space between lines makes long verses easier to read */
     color: #374151;
-    /* Dark gray */
 }
 
-/* The faint "Click to Flip" hint under the reference */
 .hint {
     margin-top: 2rem;
     font-size: 0.875rem;
@@ -488,11 +278,7 @@ p {
     opacity: 0.6;
 }
 
-/*
-    ===================== BUTTONS =====================
-*/
 /* Controls */
-/* The row holding the Previous, Flip and Next buttons */
 .controls {
     display: flex;
     justify-content: center;
@@ -501,12 +287,7 @@ p {
     margin-top: 2rem;
 }
 
-/*
-    Shared Primary Button
-    The big, dark, rounded buttons used on every page ("Start Studying",
-    "Back to Home", "Change Chapter"). These are really links (<a>) styled
-    to look like buttons.
-*/
+/* Shared Primary Button */
 .primary-btn {
     background: var(--text-primary);
     color: white;
@@ -514,23 +295,17 @@ p {
     font-weight: 700;
     font-size: 1.2rem;
     padding: 1rem 2.5rem;
-    /* Two values: 1rem above and below, 2.5rem on the left and right */
     border-radius: 50px;
-    /* Very rounded ends: a "pill" shape */
     border: none;
     cursor: pointer;
     text-decoration: none;
-    /* Remove the underline links normally have */
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    /* Animate the lift and shadow changes on hover */
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     display: inline-flex;
-    /* inline-flex: sits in line like text, but centers its contents like flexbox */
     align-items: center;
     justify-content: center;
 }
 
-/* When the mouse is over the button: lift it up 3px and deepen the shadow */
 .primary-btn:hover {
     transform: translateY(-3px);
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
@@ -538,14 +313,11 @@ p {
     /* Ensure text stays white */
 }
 
-/* The round Previous / Next buttons on the study page */
 .control-btn {
     background: rgba(0, 0, 0, 0.05);
     border: 1px solid var(--card-border);
     color: var(--text-primary);
-    /* The arrow icons use this color, because the SVG says stroke="currentColor" */
     border-radius: 50%;
-    /* Round */
     width: 56px;
     height: 56px;
     display: flex;
@@ -555,22 +327,15 @@ p {
     transition: all 0.2s ease;
 }
 
-/* Hovering lifts the button slightly */
 .control-btn:hover {
     background: rgba(255, 255, 255, 0.1);
     transform: translateY(-2px);
 }
 
-/* :active applies while the button is being pressed: it drops back down, so it feels like a real press */
 .control-btn:active {
     transform: translateY(0);
 }
 
-/*
-    The gold "FLIP CARD" button. It has both classes, "control-btn" and
-    "main-action"; this rule comes later, so it overrides the round shape
-    with a wide pill shape and gold color.
-*/
 .main-action {
     border-radius: 100px;
     width: auto;
@@ -586,37 +351,25 @@ p {
     box-shadow: 0 0 20px var(--accent-glow);
 }
 
-/* A lighter gold and bigger glow on hover */
 .main-action:hover {
     background: #d4b076;
     box-shadow: 0 0 30px var(--accent-glow);
 }
 
-/*
-    ===================== SMALL SCREENS (PHONES) =====================
-    Responsive
-    A MEDIA QUERY applies the rules inside it only when a condition is
-    true. "max-width: 640px" means "only when the screen is 640 pixels
-    wide or narrower", which covers most phones. "Responsive" design means
-    the page adjusts itself to fit different screen sizes.
-*/
+/* Responsive */
 @media (max-width: 640px) {
-    /* Smaller main heading */
     h1 {
         font-size: 2rem;
     }
 
-    /* A slightly taller card, since a narrower card needs more height for the same text */
     .scene {
         height: 350px;
     }
 
-    /* Less padding inside the card, leaving more room for text */
     .card-face {
         padding: 1.5rem;
     }
 
-    /* These two keep the same sizes as on big screens */
     h2 {
         font-size: 1.75rem;
     }
@@ -626,7 +379,6 @@ p {
     }
 }
 /* Row holding the "Change Chapter" button on the study page */
-/* (Flexbox with space-between pushes items to opposite ends of the row.) */
 .header-top {
     display: flex;
     justify-content: space-between;

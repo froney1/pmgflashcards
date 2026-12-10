@@ -1,126 +1,33 @@
 <!DOCTYPE html>
-<!--
-    ===================================================================
-    selection.html: THE CHAPTER PICKER
-    ===================================================================
-
-    WHAT IS THIS FILE?
-    This is an HTML file. HTML (HyperText Markup Language) describes the
-    CONTENT and STRUCTURE of a web page. This page shows a grid of 13 boxes,
-    one per chapter of Preach My Gospel. Clicking a box opens the flashcards
-    for that chapter. Its look comes from style.css and selection.css.
-
-    KEY WORDS USED IN THESE COMMENTS:
-    - TAG: a label in angle brackets, like <p>. Most tags come in pairs: an
-      opening tag <p> and a closing tag </p>, with content between.
-    - ELEMENT: one complete piece of the page (opening tag, content, and
-      closing tag).
-    - ATTRIBUTE: extra information inside an opening tag, written as
-      name="value", like href="index.html".
-    - COMMENT: a note like this one, ignored by the browser.
-
-    <!DOCTYPE html> on the first line tells the browser "this is a modern
-    HTML page".
--->
-
-<!-- <html> wraps the whole page. lang="en" says the page is in English. -->
 <html lang="en">
 
-<!--
-    ===================== THE <head> SECTION =====================
-    Information ABOUT the page that is not shown on it: settings, the tab
-    title, and which other files to load.
--->
 <head>
-    <!--
-        <meta> tags are browser settings.
-        - charset="UTF-8": the character set (how the file's bytes become
-          letters). UTF-8 supports every symbol, including the arrow on the
-          "Back to Home" button.
-        - viewport: the visible area of the screen. This line makes the page
-          fit phone screens without zooming out.
-    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!--
-        SECURITY: the Content Security Policy (CSP) lists where this page may
-        load things from. 'self' means "only this website"; fonts may also
-        come from Google Fonts. Everything else is blocked, which stops
-        harmful code from running even if someone sneaked it in.
-    -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-    <!--
-        PRIVACY: when a visitor follows a link to another site, only this
-        site's main address is shared (the "referrer"), not the exact page.
-    -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <!-- <title>: the text on the browser tab. -->
     <title>Select Chapter - PMG Flashcards</title>
-    <!--
-        FONTS: <link> connects this page to another file. These three lines
-        load the "Inter" and "Outfit" typefaces from Google Fonts. The
-        "preconnect" lines start the connection early so fonts load faster.
-    -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;500;700&display=swap"
         rel="stylesheet">
-    <!--
-        STYLESHEETS: CSS files (Cascading Style Sheets) control how the page
-        LOOKS: colors, sizes, spacing, and layout.
-        - style.css: styles shared by every page.
-        - selection.css: styles only for this page (the chapter grid). It
-          loads second so its rules win where both files style the same thing.
-        "?v=11" is a version number that forces browsers to download a fresh
-        copy whenever the file changes.
-    -->
     <link rel="stylesheet" href="style.css?v=11">
     <link rel="stylesheet" href="selection.css?v=1">
 </head>
 
-<!--
-    ===================== THE <body> SECTION =====================
-    Everything that is shown on the page.
--->
 <body>
-    <!--
-        BACKGROUND DECORATION: two blurry colored circles that drift slowly
-        behind everything. <div> is a general-purpose box. class="..." gives
-        it names that CSS uses to style it; style.css does all the work here.
-    -->
     <div class="background-globes">
         <div class="globe globe-1"></div>
         <div class="globe globe-2"></div>
     </div>
 
-    <!-- One box that holds and centers all of this page's content. -->
     <div class="selection-container">
-        <!--
-            <header> is the top part of a section, usually its title.
-            <h1> is the main heading. <span> marks a small piece of text; its
-            "highlight" class is not styled by any CSS file, so it looks the
-            same as the rest of the heading.
-            <p> is a paragraph: here, a short instruction under the title.
-        -->
         <header class="selection-header">
             <h1 class="landing-title">Select a <span class="highlight">Chapter</span></h1>
             <p class="landing-subtitle">Choose a set of flashcards to begin studying</p>
         </header>
 
-        <!--
-            THE CHAPTER GRID: 13 links laid out in rows by selection.css.
-            <a> is a link; href is where it goes.
-
-            Most links go to flashcards.html with "?ch=" and a number on the
-            end. The part after the "?" is a QUERY STRING (also called a URL
-            parameter): extra information passed along in the web address.
-            script.js reads "ch" to know which chapter's cards to load. For
-            example, flashcards.html?ch=5 shows Chapter 5.
-
-            Chapter 3 is different: it is split into six smaller decks, so its
-            box goes to its own picker page, selection_ch3.html.
-        -->
         <div class="chapter-grid">
             <a href="flashcards.html?ch=1" class="chapter-box">Chapter 1</a>
             <a href="flashcards.html?ch=2" class="chapter-box">Chapter 2</a>
@@ -137,7 +44,6 @@
             <a href="flashcards.html?ch=13" class="chapter-box">Chapter 13</a>
         </div>
 
-        <!-- A link back to the home page, styled as a button by "primary-btn". -->
         <a href="index.html" class="primary-btn">← Back to Home</a>
     </div>
 </body>
