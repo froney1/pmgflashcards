@@ -20,7 +20,10 @@ async function init() {
     // Get chapter from URL
     const urlParams = new URLSearchParams(window.location.search);
     const chParam = urlParams.get('ch');
-    if (chParam) {
+    // Only allow known deck names, so the URL can't point the page at other files
+    const VALID_DECKS = ['1', '2', '3intro', '3invit', '3less1', '3less2', '3less3', '3less4',
+        '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'];
+    if (chParam && VALID_DECKS.includes(chParam)) {
         currentChapter = chParam;
     }
 
@@ -106,7 +109,14 @@ function updateCardContent(card) {
     // Format verse: 
     // 1. Bold the very first verse number (at start of string)
     // 2. Insert <br> and bold subsequent verse numbers (preceded by a space)
-    const formattedVerse = card.verse
+    // Escape HTML first so card text can never inject markup or scripts
+    const safeVerse = card.verse
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    const formattedVerse = safeVerse
         .replace(/^(\d+)(\s)/, '<strong>$1</strong>$2')
         .replace(/(\s)(\d+)(\s)/g, '<br><br><strong>$2</strong>$3');
     backText.innerHTML = formattedVerse;
