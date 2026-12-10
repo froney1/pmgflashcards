@@ -1,48 +1,92 @@
 /* Styles for the Chapter 3 lesson picker (selection_ch3.html). Loaded after style.css. */
 
+/*
+    ===================================================================
+    selection_ch3.css: STYLES FOR THE CHAPTER 3 LESSON PICKER ONLY
+    ===================================================================
+
+    WHAT IS THIS FILE?
+    This is a CSS file. CSS (Cascading Style Sheets) controls how a page
+    LOOKS. Only selection_ch3.html uses this file. It loads AFTER style.css,
+    so where both files style the same thing, this file wins.
+    Basic CSS words (rule, selector, property, value, rem, px, rgba,
+    flexbox, hover, pseudo-element) are explained in style.css.
+
+    This page looks a lot like the main chapter picker (selection.css),
+    with a few differences: 3 columns instead of 5, slightly bigger text,
+    and a gold-to-brown color on hover instead of a picture.
+*/
+
+/* The box holding the whole page: at most 1000px wide and centered */
 .selection-container {
     max-width: 1000px;
     margin: 2rem auto;
+    /* 2rem above and below; "auto" on both sides centers the box */
     padding: 0 2rem;
     text-align: center;
 }
 
+/* Space under the title and instruction */
 .selection-header {
     margin-bottom: 1.5rem;
 }
 
+/*
+    THE GRID OF LESSON BOXES
+    CSS GRID arranges children in rows and columns. repeat(3, 1fr) makes
+    3 equal columns ("fr" means a fraction of the free space), so the six
+    boxes form two neat rows of three.
+*/
 .chapter-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     /* 3 columns for 6 items looks good */
     gap: 2rem;
+    /* Space between the boxes */
     margin-top: 1.5rem;
     max-width: 1000px;
     margin-left: auto;
     margin-right: auto;
+    /* Center the grid */
 }
 
+/* Each lesson box (a link, <a>, styled as a square tile) */
 .chapter-box {
     background: var(--card-bg);
+    /* var(...) uses a color variable defined at the top of style.css */
     border: 1px solid var(--card-border);
     aspect-ratio: 1;
+    /* Width equals height: a square */
     border-radius: 20px;
     text-decoration: none;
+    /* No link underline */
     color: var(--text-primary);
     font-family: 'Outfit', sans-serif;
     font-weight: 700;
     font-size: 1.5rem;
+    /* Bigger text than the main chapter picker, since there are fewer, larger boxes */
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Animate every change smoothly over 0.3 seconds */
     display: flex;
     align-items: center;
     justify-content: center;
+    /* Flexbox, used to center the lesson name */
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
     position: relative;
     overflow: hidden;
+    /* Clip the hover color to the rounded corners */
     flex-direction: column;
     text-align: center;
 }
 
+/*
+    THE HOVER COLOR
+    ::before is a PSEUDO-ELEMENT: an extra layer CSS adds inside each box.
+    It covers the box with a LINEAR GRADIENT (a smooth blend between
+    colors in a straight line). Here it blends from gold to brown at a
+    135-degree angle (top-left to bottom-right). It starts invisible
+    (opacity: 0) and sits behind the text (z-index: -1).
+*/
 .chapter-box::before {
     content: '';
     position: absolute;
@@ -56,6 +100,7 @@
     z-index: -1;
 }
 
+/* :hover applies while the mouse is over the box: lift it 8px, turn the text white, grow the shadow */
 .chapter-box:hover {
     transform: translateY(-8px);
     color: white;
@@ -63,10 +108,16 @@
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
+/* On hover, show the gradient layer fully */
 .chapter-box:hover::before {
     opacity: 1;
 }
 
+/*
+    A style for a plain-text "back" link. Not used by the page right now
+    (it uses a "primary-btn" button instead); a leftover kept for possible
+    future use.
+*/
 .back-link {
     display: inline-block;
     margin-top: 3rem;
@@ -81,12 +132,18 @@
 }
 
 /* Responsive */
+/*
+    A MEDIA QUERY applies rules only when a condition is true. On screens
+    700px wide or narrower (phones), switch to 2 columns so the boxes don't
+    get too small.
+*/
 @media (max-width: 700px) {
     .chapter-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
+/* Extra space above the "Back to Chapters" button (only buttons inside this page's container) */
 .selection-container .primary-btn {
     margin-top: 4rem;
 }
