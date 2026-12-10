@@ -31,7 +31,7 @@ References to a whole chapter (no verse numbers) show *"Reference is too long. V
 
 ## Built with
 
-Plain **HTML, CSS and JavaScript**: no framework, no build step, no database. Card data lives in one tab-separated (`.tsv`) file per deck, which the page loads with `fetch()`. The card data was generated with **Python** (`requests` + `BeautifulSoup`).
+Plain **HTML, CSS and JavaScript**: no framework, no build step, no database. Card data lives in one tab-separated (`.tsv`) file per deck, which the page loads with `fetch()`. Your place in each deck is saved in the browser with `localStorage`.
 
 ## Project structure
 
@@ -42,16 +42,13 @@ pmgflashcards/
 │   ├── selection.html          # Chapter picker
 │   ├── selection_ch3.html      # Chapter 3 lesson picker
 │   ├── flashcards.html         # Study page
-│   ├── script.js               # Loads a deck, flips cards, handles navigation
-│   ├── style.css               # Styles
+│   ├── script.js               # Loads a deck, flips cards, handles navigation, saves your place
+│   ├── style.css               # Styles shared by every page
+│   ├── landing.css             # Styles for the landing page only
+│   ├── selection.css           # Styles for the chapter picker only
+│   ├── selection_ch3.css       # Styles for the Chapter 3 picker only
 │   ├── flashcards_ch*.tsv      # Card data, one file per deck
 │   └── *.jpg / *.png           # Images
-├── anti_grav_pmg/              # Step 1: find the scripture references in each chapter
-│   ├── extract_from_url.py
-│   ├── keywords.txt            # Book names to look for (Genesis, 1 Nephi, …)
-│   └── ch*_ref.csv             # Reference lists it produced
-├── PMG Flashcards/             # Step 2: look up the verse text for each reference
-│   └── create_flashcards.py
 └── .github/workflows/pages.yml # Publishes flashcard-app/ to GitHub Pages
 ```
 
@@ -84,24 +81,15 @@ Then open http://localhost:8000.
 
 ## How the card data was made
 
-You only need this to rebuild or add a deck; the finished `.tsv` files are already in `flashcard-app/`.
+The finished `.tsv` decks are already in `flashcard-app/`, so nothing needs to be generated to run the site.
 
-1. **Install the dependencies**
+They were built in two steps with Python scripts:
+1. Scan each *Preach My Gospel* chapter for its scripture references.
+2. Look up each verse's text in the scriptures on churchofjesuschrist.org.
 
-   ```bash
-   pip install -r anti_grav_pmg/requirements.txt
-   ```
+Those scripts were removed from the repo to keep it focused on the website, but they're still in the commit history.
 
-2. **Find the references in a chapter.** `extract_from_url.py` downloads a *Preach My Gospel* chapter page and finds every scripture reference: each book name from `keywords.txt` followed by its chapter and verse numbers. It writes them to a CSV.
-
-   ```bash
-   cd anti_grav_pmg
-   python extract_from_url.py --url "<chapter page URL>" --keywords-file keywords.txt --output ch5_ref.csv
-   ```
-
-3. **Look up the verse text.** `create_flashcards.py` reads a reference list, fetches each verse from the scriptures on churchofjesuschrist.org (pausing 1.5 seconds between requests) and writes the `.tsv` deck. Set the input and output file names in `main()` at the bottom of the script, then run it from the folder that holds the reference file.
-
-4. **Add the deck to the site.** Copy the new `.tsv` into `flashcard-app/` and add a link to it in `selection.html`.
+**To add a deck by hand:** create a `.tsv` file in the format above, put it in `flashcard-app/`, add a link to it in `selection.html`, and add its name to the `VALID_DECKS` list in `script.js`.
 
 ## Deployment
 
