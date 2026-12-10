@@ -378,3 +378,10 @@ p {
         font-size: 1rem;
     }
 }
+/* Row holding the "Change Chapter" button on the study page */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}

@@ -49,7 +49,8 @@ async function init() {
         parseTSV(text);
 
         if (flashcards.length > 0) {
-            loadCard(0);
+            // Start on the card the visitor was on last time (saved in localStorage)
+            loadCard(getSavedCard());
         } else {
             frontText.innerText = `No flashcards found for Chapter ${currentChapter}.`;
         }
@@ -102,6 +103,35 @@ function loadCard(index) {
     }
 
     updateProgress();
+    saveCard(currentIndex);
+}
+
+// --- localStorage: remember your place in each deck ---
+// Each deck gets its own key, for example "pmg-progress-5" for Chapter 5.
+function storageKey() {
+    return `pmg-progress-${currentChapter}`;
+}
+
+// Save the number of the card being shown
+function saveCard(index) {
+    try {
+        localStorage.setItem(storageKey(), String(index));
+    } catch (e) {
+        // localStorage can be turned off (for example in some private windows); the site still works without it
+    }
+}
+
+// Read the saved card number, or 0 (the first card) if there isn't a valid one
+function getSavedCard() {
+    try {
+        const saved = parseInt(localStorage.getItem(storageKey()), 10);
+        if (saved >= 0 && saved < flashcards.length) {
+            return saved;
+        }
+    } catch (e) {
+        // Ignore and start from the first card
+    }
+    return 0;
 }
 
 function updateCardContent(card) {

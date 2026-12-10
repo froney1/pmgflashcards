@@ -1,0 +1,64 @@
+/* Styles for the landing page (index.html). Loaded after style.css. */
+
+/* Landing Page Specific Overrides */
+.landing-container {
+    text-align: left;
+    width: 100%;
+    max-width: 50%;
+    /* Only take left half of screen */
+    padding: 4rem 2rem 4rem 3rem;
+    margin-left: 0;
+    margin-right: auto;
+    /* Push container to the left */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    height: 100vh;
+    position: relative;
+    z-index: 10;
+}
+
+.landing-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    line-height: 1.1;
+    max-width: 800px;
+    text-shadow: 2px 2px 4px rgba(244, 230, 212, 0.8);
+    /* Soft shadow for readability */
+}
+
+.landing-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 450px;
+    font-weight: 600;
+    background: rgba(244, 230, 212, 0.6);
+    /* Semi-transparent bg for readability */
+    box-shadow: 0 0 20px 20px rgba(244, 230, 212, 0.6);
+    /* Soft blend */
+    border-radius: 10px;
+}
+
+.side-image {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 100vh;
+    width: auto;
+    max-width: 60vw;
+    object-fit: cover;
+    z-index: 0;
+    mask-image: linear-gradient(to right, transparent 0%, black 25%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%);
+    opacity: 0.95;
+}
+
+/* The "Matthew 28:19" line under the quote */
+.landing-reference {
+    font-size: 1.25rem;
+    font-weight: 400;
+}
