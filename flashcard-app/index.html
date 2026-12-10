@@ -1,35 +1,159 @@
 <!DOCTYPE html>
+<!--
+    ===================================================================
+    index.html: THE HOME PAGE (the first page visitors see)
+    ===================================================================
+
+    WHAT IS THIS FILE?
+    This is an HTML file. HTML (HyperText Markup Language) is the language
+    that describes the CONTENT and STRUCTURE of a web page: the headings,
+    paragraphs, pictures, and links. It does not decide colors or layout
+    (that is CSS's job) or behavior (that is JavaScript's job).
+
+    KEY WORDS USED IN THESE COMMENTS:
+    - TAG: a label in angle brackets, like <p> or <img>. Most tags come in
+      pairs: an opening tag <p> and a closing tag </p>, with content between.
+    - ELEMENT: one complete piece of the page: an opening tag, its content,
+      and its closing tag. For example <p>Hello</p> is a paragraph element.
+    - ATTRIBUTE: extra information written inside an opening tag, like
+      class="primary-btn" or href="selection.html". It is always name="value".
+    - COMMENT: a note like this one. In HTML, comments start with a "less
+      than" sign, an exclamation mark and two dashes, and end with two dashes
+      and a "greater than" sign. The browser ignores comments completely;
+      they are notes for humans only.
+
+    The line above, <!DOCTYPE html>, is not a tag. It tells the browser
+    "this is a modern HTML page" so it follows today's rules.
+-->
+
+<!--
+    <html> is the outermost element; everything on the page lives inside it.
+    lang="en" tells browsers and screen readers (tools that read pages aloud
+    for people who are blind) that the page is in English.
+-->
 <html lang="en">
 
+<!--
+    ===================== THE <head> SECTION =====================
+    The <head> holds information ABOUT the page that is not shown on the
+    page itself: its title, settings, and which other files to load.
+-->
 <head>
+    <!--
+        <meta> tags give the browser settings ("meta" means "about").
+        charset="UTF-8" picks the character set: the system that turns the
+        bytes in this file into letters. UTF-8 handles every language and
+        symbol, including curly quotes and the arrow used on other pages.
+    -->
     <meta charset="UTF-8">
+    <!--
+        The VIEWPORT is the visible area of the page on a screen. This line
+        tells phones to use their real screen width and not zoom out, so the
+        page fits small screens properly.
+    -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        SECURITY: the Content Security Policy (CSP) is a list of rules telling
+        the browser which places this page is allowed to load things from.
+        'self' means "only from this website itself". Fonts may also come from
+        Google Fonts. Anything else is blocked, so if someone ever managed to
+        sneak harmful code into the page, the browser would refuse to run it.
+    -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <!--
+        PRIVACY: when a visitor clicks a link to another website, that site
+        is normally told which page the visitor came from (the "referrer").
+        This setting shares only the site's main address, not the exact page.
+    -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- <title> is the text shown on the browser tab and in bookmarks. -->
     <title>Preach My Gospel Flashcards</title>
+    <!--
+        FONTS: these lines load two typefaces, "Inter" and "Outfit", from
+        Google Fonts, a free online font library.
+        <link> connects this page to another file.
+        - The two "preconnect" lines open a connection to Google's servers
+          early, so the fonts arrive faster.
+        - The third <link> downloads the fonts. "wght" means weight
+          (thickness): 300 is light, 400 is normal, 600 to 800 are bold.
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;500;700&display=swap"
         rel="stylesheet">
+    <!--
+        STYLESHEETS: a stylesheet is a CSS file. CSS (Cascading Style Sheets)
+        controls how the page LOOKS: colors, sizes, spacing, and layout.
+        Keeping CSS in separate files keeps this HTML file clean.
+        - style.css holds the styles shared by every page.
+        - landing.css holds styles used only on this home page. It is loaded
+          second so its rules win if both files style the same thing.
+        The "?v=11" on the end is a version number. When the file changes,
+        the number goes up so browsers download the new copy and don't
+        reuse an old saved copy.
+    -->
     <link rel="stylesheet" href="style.css?v=11">
     <link rel="stylesheet" href="landing.css?v=1">
 </head>
 
+<!--
+    ===================== THE <body> SECTION =====================
+    The <body> holds everything that is actually shown on the page.
+-->
 <body>
+    <!--
+        BACKGROUND DECORATION: two soft, blurry colored circles ("globes")
+        that drift slowly behind the content. They are empty boxes; all of
+        their look and movement comes from style.css.
+        <div> is a general-purpose box used to group or position things.
+        class="..." gives an element one or more names that CSS uses to
+        style it. One element can have several classes, separated by spaces.
+    -->
     <div class="background-globes">
         <div class="globe globe-1"></div>
         <div class="globe globe-2"></div>
     </div>
 
 
+    <!--
+        THE PICTURE on the right side of the screen.
+        <img> shows an image and needs no closing tag.
+        - src is the image file to show.
+        - alt is a text description, read aloud by screen readers and shown
+          if the image fails to load.
+        - class="side-image" lets landing.css place it on the right and fade
+          its left edge.
+    -->
     <img src="landing-image.png" alt="Christ Teaching" class="side-image">
 
+    <!--
+        MAIN CONTENT: the title, a scripture quote, and the start button,
+        grouped in one box that landing.css places on the left half.
+    -->
     <div class="landing-container">
+        <!--
+            <h1> is the main heading (the most important title on the page).
+            <br> is a line break: the text after it starts on a new line.
+            <span> marks a small piece of text so it can be styled or found
+            separately. The "highlight" class is a leftover label here: no
+            CSS file styles it, so the word "Flashcards" looks like the rest
+            of the heading. (On the study page, script.js uses this same
+            class name to find where to write the chapter name.)
+        -->
         <h1 class="landing-title">Preach My Gospel <br><span class="highlight">Flashcards</span></h1>
+        <!--
+            <p> is a paragraph. This one holds the quote from Matthew 28:19,
+            with the reference on its own line in a lighter weight.
+        -->
         <p class="landing-subtitle">"Go ye therefore, and teach all nations, baptizing them in the name of the Father,
             and of the Son, and of the Holy Ghost."<br><span class="landing-reference">Matthew
                 28:19</span></p>
+        <!--
+            <a> is a link (the "a" stands for "anchor"). href is where it
+            goes: here, the chapter selection page. The "primary-btn" class
+            makes this link look like a big rounded button.
+        -->
         <a href="selection.html" class="primary-btn">Start Studying</a>
     </div>
 </body>
